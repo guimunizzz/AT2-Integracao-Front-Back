@@ -4,18 +4,12 @@ const tabelaProdutos = document.querySelector("#tabela-produtos");
 const modalEditar = document.querySelector("#modal-editar");
 const btnCancelarEdicao = document.querySelector("#btn-cancelar-edicao");
 const btnSalvarEdicao = document.querySelector("#btn-salvar-edicao");
-const toast = document.querySelector("#toast");
 const selectCategoria = document.querySelector("#produto-categoria");
 const selectEditCategoria = document.querySelector("#edit-categoria");
 
 const urlProdutos = "http://localhost:8000/produtos";
 const urlCategorias = "http://localhost:8000/categorias";
 
-function mostrarToast(mensagem, erro = false) {
-    toast.textContent = mensagem;
-    toast.className = `toast ${erro ? "error" : "success"} show`;
-    setTimeout(() => toast.classList.remove("show"), 3000);
-}
 
 async function carregarCategorias() {
     try {
@@ -30,7 +24,7 @@ async function carregarCategorias() {
         selectCategoria.innerHTML = placeholder + opcoes;
         selectEditCategoria.innerHTML = placeholder + opcoes;
     } catch (error) {
-        mostrarToast("Erro ao carregar categorias: " + error.message, true);
+        console.error("Erro ao carregar categorias:", error);
     }
 }
 
@@ -70,11 +64,11 @@ async function carregarProdutos() {
         });
     } catch (error) {
         tabelaProdutos.innerHTML = `<tr><td colspan="5" class="empty-msg">Erro ao carregar produtos.</td></tr>`;
-        mostrarToast("Erro ao carregar produtos: " + error.message, true);
+        console.error("Erro ao carregar produtos:", error);
     }
 }
 
-// ------- POST -------
+// post
 formProduto.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -92,16 +86,16 @@ formProduto.addEventListener("submit", async (event) => {
         });
         await res.json();
 
-        mostrarToast("Produto cadastrado com sucesso!");
+        console.log("Produto cadastrado com sucesso!");
         formProduto.reset();
         selectCategoria.value = "";
         await carregarProdutos();
     } catch (error) {
-        mostrarToast("Erro ao cadastrar produto: " + error.message, true);
+        console.error("Erro ao cadastrar produtos:", error);
     }
 });
 
-// ------- modal editar -------
+// modal para put
 function abrirModal(id, nome, valor, categoriaId) {
     document.querySelector("#edit-id").value = id;
     document.querySelector("#edit-nome").value = nome;
@@ -120,7 +114,7 @@ modalEditar.addEventListener("click", (event) => {
     if (event.target === modalEditar) fecharModal();
 });
 
-// ------- PUT -------
+// put
 btnSalvarEdicao.addEventListener("click", async () => {
     const id = document.querySelector("#edit-id").value;
     const body = {
@@ -137,15 +131,15 @@ btnSalvarEdicao.addEventListener("click", async () => {
         });
         await res.json();
 
-        mostrarToast("Produto atualizado com sucesso!");
+        console.log("Produto atualizado com sucesso!");
         fecharModal();
         await carregarProdutos();
     } catch (error) {
-        mostrarToast("Erro ao atualizar produto: " + error.message, true);
+        console.error("Erro ao atualizar produto:", error);
     }
 });
 
-// ------- DELETE (event delegation) -------
+// delete
 tabelaProdutos.addEventListener("click", async (event) => {
     if (event.target.classList.contains("btn-editar")) {
         const { id, nome, valor, categoria } = event.target.dataset;
@@ -159,10 +153,10 @@ tabelaProdutos.addEventListener("click", async (event) => {
             const res = await fetch(`${urlProdutos}?id=${id}`, { method: "DELETE" });
             await res.json();
 
-            mostrarToast("Produto excluído com sucesso!");
+            console.log("Produto excluído com sucesso!");
             await carregarProdutos();
         } catch (error) {
-            mostrarToast("Erro ao excluir produto: " + error.message, true);
+            console.error("Erro ao excluir produto:", error);
         }
     }
 });

@@ -28,7 +28,7 @@
                         </div>
                         <div class="form-group">
                             <label for="produto-valor">Valor (R$)</label>
-                            <input type="number" id="produto-valor" placeholder="0.00" step="0.01" min="0" required>
+                            <input type="number" id="produto-valor" placeholder="0.00" required>
                         </div>
                         <div class="form-group">
                             <label for="produto-categoria">Categoria</label>
@@ -53,11 +53,7 @@
                             <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="tabela-produtos">
-                        <tr>
-                            <td colspan="5" class="empty-msg">Carregando...</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="tabela-produtos"></tbody>
                 </table>
             </div>
 
@@ -75,7 +71,7 @@
             </div>
             <div class="form-group">
                 <label for="edit-valor">Valor (R$)</label>
-                <input type="number" id="edit-valor" step="0.01" min="0" required>
+                <input type="number" id="edit-valor" required>
             </div>
             <div class="form-group">
                 <label for="edit-categoria">Categoria</label>
@@ -89,8 +85,6 @@
             </div>
         </div>
     </div>
-
-    <div class="toast" id="toast"></div>
 
     <script src="script.js" type="module"></script>
 </body>
